@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="436" viewBox="0 0 960 436" role="img" aria-labelledby="t d">
+  <title id="t">Тематика корпуса: 127 статей по 10 направлениям</title>
+  <desc id="d">VLESS/REALITY 29, основы 19, право 17, прочее 17, DPI 15, WireGuard 10, роутеры 7, OpenVPN 6, Shadowsocks 5, обзоры «бесплатных» VPN 2</desc>
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e08b36"/>
+      <stop offset="1" stop-color="#f5a623"/>
+    </linearGradient>
+    <linearGradient id="barTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f5a623"/>
+      <stop offset="1" stop-color="#ffcb6b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="436" fill="#0a0a0f" rx="14"/>
+  <rect x="0.5" y="0.5" width="959" height="435" fill="none" stroke="#26262f" rx="14"/>
+
+  <text x="32" y="46" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#f5a623">ТЕМАТИКА КОРПУСА</text>
+  <text x="32" y="68" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#8a8aa3">127 статей · 10 направлений · 439 изображений</text>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <!-- VLESS / REALITY 29 -->
+    <text x="32" y="112" font-size="12.5" fill="#a6a6bb">VLESS / REALITY</text>
+    <rect x="200" y="99" width="640" height="15" rx="4" fill="url(#barTop)"/>
+    <text x="848" y="112" font-size="12.5" font-weight="700" fill="#e8e8f0">29</text>
+
+    <!-- Основы 19 -->
+    <text x="32" y="144" font-size="12.5" fill="#a6a6bb">Основы и диагностика</text>
+    <rect x="200" y="131" width="419" height="15" rx="4" fill="url(#bar)"/>
+    <text x="627" y="144" font-size="12.5" font-weight="700" fill="#e8e8f0">19</text>
+
+    <!-- Право 17 -->
+    <text x="32" y="176" font-size="12.5" fill="#a6a6bb">Право и блокировки</text>
+    <rect x="200" y="163" width="375" height="15" rx="4" fill="url(#bar)"/>
+    <text x="583" y="176" font-size="12.5" font-weight="700" fill="#e8e8f0">17</text>
+
+    <!-- Прочее 17 -->
+    <text x="32" y="208" font-size="12.5" fill="#a6a6bb">Прочее</text>
+    <rect x="200" y="195" width="375" height="15" rx="4" fill="url(#bar)"/>
+    <text x="583" y="208" font-size="12.5" font-weight="700" fill="#e8e8f0">17</text>
+
+    <!-- DPI 15 -->
+    <text x="32" y="240" font-size="12.5" fill="#a6a6bb">DPI и ТСПУ</text>
+    <rect x="200" y="227" width="331" height="15" rx="4" fill="url(#bar)"/>
+    <text x="539" y="240" font-size="12.5" font-weight="700" fill="#e8e8f0">15</text>
+
+    <!-- WireGuard 10 -->
+    <text x="32" y="272" font-size="12.5" fill="#a6a6bb">WireGuard / AmneziaWG</text>
+    <rect x="200" y="259" width="221" height="15" rx="4" fill="url(#bar)"/>
+    <text x="429" y="272" font-size="12.5" font-weight="700" fill="#e8e8f0">10</text>
+
+    <!-- Роутеры 7 -->
+    <text x="32" y="304" font-size="12.5" fill="#a6a6bb">Роутеры и OpenWrt</text>
+    <rect x="200" y="291" width="154" height="15" rx="4" fill="url(#bar)"/>
+    <text x="362" y="304" font-size="12.5" font-weight="700" fill="#e8e8f0">7</text>
+
+    <!-- OpenVPN 6 -->
+    <text x="32" y="336" font-size="12.5" fill="#a6a6bb">OpenVPN</text>
+    <rect x="200" y="323" width="132" height="15" rx="4" fill="url(#bar)"/>
+    <text x="340" y="336" font-size="12.5" font-weight="700" fill="#e8e8f0">6</text>
+
+    <!-- Shadowsocks 5 -->
+    <text x="32" y="368" font-size="12.5" fill="#a6a6bb">Shadowsocks</text>
+    <rect x="200" y="355" width="110" height="15" rx="4" fill="url(#bar)"/>
+    <text x="318" y="368" font-size="12.5" font-weight="700" fill="#e8e8f0">5</text>
+
+    <!-- Обзоры 2 -->
+    <text x="32" y="400" font-size="12.5" fill="#a6a6bb">Обзоры бесплатных VPN</text>
+    <rect x="200" y="387" width="44" height="15" rx="4" fill="url(#bar)"/>
+    <text x="252" y="400" font-size="12.5" font-weight="700" fill="#e8e8f0">2</text>
+  </g>
+
+  <line x1="32" y1="414" x2="928" y2="414" stroke="#26262f"/>
+  <text x="928" y="424" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8a8aa3">источник: front matter articles_2026/ · topic</text>
+</svg>

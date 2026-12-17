@@ -1,0 +1,23 @@
+name: habrforever-admin
+
+services:
+  admin:
+    build:
+      context: ./admin
+    container_name: habrforever-admin
+    ports:
+      - "127.0.0.1:8090:8090"
+    environment:
+      DATA_DIR: /data
+      PLAN_FILE: /data/.editorial/PLAN_VPN_2027.md
+      STATE_DB: /data/.editorial/state.sqlite
+      ARTICLES_DIR: /data/articles_2026
+      DIST_DIR: /data/site_dist
+    volumes:
+      - ./.editorial:/data/.editorial:ro
+      - ./articles_2026:/data/articles_2026:ro
+      - ./site/dist:/data/site_dist:ro
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

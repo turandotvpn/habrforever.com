@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* палитра «архив» */
+  --color-ink: #0a0a0f;          /* фон страницы */
+  --color-panel: #12121a;        /* карточки */
+  --color-panel2: #1a1a24;       /* hover / вложенные блоки */
+  --color-line: #26262f;         /* границы */
+  --color-fog: #a6a6bb;          /* вторичный текст */
+  --color-fogdim: #8a8aa3;       /* приглушённый текст (контраст ≥ 4.5:1) */
+  --color-bone: #e8e8f0;         /* основной текст */
+  --color-amber: #f5a623;        /* акцент архива */
+  --color-ember: #e08b36;        /* тёплый вторичный акцент */
+  --color-blood: #f0565b;        /* СКРЫТА */
+  --color-mint: #43b580;         /* ЖИВА */
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-amber) 35%, transparent);
+}
+
+/* фокус с клавиатуры */
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* сдержанный скроллбар */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+/* типографика статей: тёмная тема + моно-акценты */
+.prose-archive {
+  --tw-prose-body: #cfcfda;
+  --tw-prose-headings: var(--color-bone);
+  --tw-prose-links: var(--color-amber);
+  --tw-prose-bold: var(--color-bone);
+  --tw-prose-quotes: var(--color-fog);
+  --tw-prose-quote-borders: var(--color-ember);
+  --tw-prose-code: #ffd28a;
+  --tw-prose-pre-bg: #0d0d14;
+  --tw-prose-pre-code: #cfcfda;
+  --tw-prose-th-borders: var(--color-line);
+  --tw-prose-td-borders: #1d1d26;
+  --tw-prose-hr-borders: var(--color-line);
+  --tw-prose-captions: var(--color-fog);
+}
+
+.prose-archive pre {
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  font-size: 0.86em;
+}
+
+.prose-archive code {
+  font-family: var(--font-mono);
+}
+
+.prose-archive img {
+  border-radius: 8px;
+  border: 1px solid var(--color-line);
+}
+
+/* чек-листы «- [ ]»: прячем нечитаемый для скринридеров input,
+   рисуем галочку псевдоэлементом */
+.contains-task-list {
+  list-style: none;
+  padding-left: 0.75rem;
+}
+.task-list-item {
+  position: relative;
+  padding-left: 1.6rem;
+}
+.task-list-item input[type='checkbox'] {
+  display: none;
+}
+.task-list-item::before {
+  content: '☐';
+  position: absolute;
+  left: 0;
+  color: var(--color-amber);
+}
+.task-list-item:has(input:checked)::before {
+  content: '☑';
+}
+
+/* shiki-комментарии в коде были блёклыми (#6A737D < 4.5:1) */
+.prose-archive pre span[style*='6A737D'] {
+  color: #8b949e !important;
+}
+
+/* «ленточный» разделитель архива */
+.tape {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 10px,
+    color-mix(in srgb, var(--color-amber) 12%, transparent) 10px 20px
+  );
+}

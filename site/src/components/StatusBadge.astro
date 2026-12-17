@@ -1,0 +1,19 @@
+---
+interface Props {
+  status: 'hidden' | 'live';
+  restored?: boolean;
+}
+const { status, restored = false } = Astro.props;
+---
+
+{status === 'hidden' ? (
+  <span class="inline-flex items-center gap-1 font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-blood/15 text-blood border border-blood/30">
+    <span class="w-1.5 h-1.5 rounded-full bg-blood" aria-hidden="true"></span>
+    СКРЫТА
+  </span>
+) : (
+  <span class="inline-flex items-center gap-1 font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-mint/15 text-mint border border-mint/30">
+    <span class="w-1.5 h-1.5 rounded-full bg-mint" aria-hidden="true"></span>
+    {restored ? 'ВОССТАНОВЛЕНА' : 'ЖИВА'}
+  </span>
+)}

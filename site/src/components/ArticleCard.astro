@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  entry: CollectionEntry<'articles'>;
+}
+
+const { entry } = Astro.props;
+const { title, topic, author, year, status, bespoke, images } = entry.data;
+const restored = author.includes('ВОССТАНОВЛЕНА');
+---
+
+<li
+  class="group border border-line bg-panel rounded-lg p-4 hover:border-amber/40 hover:bg-panel2 transition-colors"
+  data-topic={topic}
+  data-status={status}
+  data-bespoke={bespoke ? '1' : ''}
+  data-search={`${title} ${author} ${topic}`.toLowerCase()}
+>
+  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+    <StatusBadge status={status} restored={restored} />
+    <a href={`/topic/${topic}/`} class="font-mono text-[11px] text-fog hover:text-amber transition-colors">
+      #{topic}
+    </a>
+    {bespoke && (
+      <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-amber/15 text-amber border border-amber/30">
+        ремейк 2026
+      </span>
+    )}
+    <span class="font-mono text-[11px] text-fog">{year}</span>
+  </div>
+  <h3 class="text-base sm:text-lg font-semibold leading-snug">
+    <a href={`/articles/${entry.id}/`} class="group-hover:text-amber transition-colors">
+      {title.replace(' (актуализация 2026)', '')}
+    </a>
+  </h3>
+  <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-fog">
+    {author && author !== 'nonexistent' && <span>{author}</span>}
+    {images > 0 && <span>{images} изобр.</span>}
+    <span class="hidden sm:inline text-fogdim">id {entry.id}</span>
+  </div>
+</li>

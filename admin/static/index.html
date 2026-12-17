@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VPN 2027 · редакционный пульт</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">▦</span>
+    <div>
+      <h1>VPN 2027 · редакционный пульт</h1>
+      <p class="sub">habrforever.com · план, конвейер, статусы сервисов</p>
+    </div>
+    <span class="ro" title="Только чтение: админка не меняет state">read-only</span>
+  </div>
+  <div class="top-actions">
+    <span id="updated" class="muted">—</span>
+    <button id="refresh" class="btn">Обновить</button>
+  </div>
+</header>
+
+<section id="kpis" class="kpis"></section>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="board" class="tab active">Конвейер</button>
+  <button data-tab="plan" class="tab">План 00–53</button>
+  <button data-tab="extras" class="tab">Дополнительные</button>
+  <button data-tab="tech" class="tab">Техника 2027</button>
+  <button data-tab="services" class="tab">Сервисы</button>
+  <button data-tab="articles" class="tab">Готовые статьи</button>
+  <button data-tab="events" class="tab">События</button>
+</nav>
+
+<main>
+  <section id="tab-board" class="tab-panel">
+    <div class="board-wrap">
+      <div id="board" class="board"></div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Слоты</h3>
+        <div id="slots" class="list"></div>
+      </div>
+      <div class="card">
+        <h3>Очередь</h3>
+        <div id="queue" class="list"></div>
+      </div>
+    </div>
+    <div id="state-errors" class="warn"></div>
+  </section>
+
+  <section id="tab-plan" class="tab-panel hidden">
+    <div class="filters">
+      <input id="plan-search" class="input" placeholder="Поиск по названию, запросу, номеру">
+      <select id="plan-tier" class="select">
+        <option value="">Все Tier</option>
+        <option value="1">Tier 1</option>
+        <option value="2">Tier 2</option>
+        <option value="3">Tier 3</option>
+        <option value="4">Tier 4</option>
+      </select>
+      <select id="plan-status" class="select">
+        <option value="">Все статусы</option>
+        <option value="planned">Запланировано</option>
+        <option value="in_progress">В работе</option>
+        <option value="ready">Готово</option>
+        <option value="blocked">Блок</option>
+      </select>
+      <select id="plan-wave" class="select">
+        <option value="">Все волны</option>
+      </select>
+      <span id="plan-count" class="muted"></span>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="plan-table">
+        <thead><tr>
+          <th>№</th><th>Статья</th><th>Основной запрос</th><th>Tier</th>
+          <th>Волна</th><th>Статус</th><th>Связанные</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-extras" class="tab-panel hidden">
+    <div class="filters">
+      <input id="extra-search" class="input" placeholder="Поиск по дополнительным темам">
+      <span id="extra-count" class="muted"></span>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="extra-table">
+        <thead><tr>
+          <th>№</th><th>Тема</th><th>Запрос</th><th>Угол</th><th>Tier</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-tech" class="tab-panel hidden">
+    <div class="filters">
+      <input id="tech-search" class="input" placeholder="Поиск по технической серии">
+      <select id="tech-tier" class="select">
+        <option value="">Все Tier</option>
+        <option value="1">Tier 1</option>
+        <option value="2">Tier 2</option>
+        <option value="3">Tier 3</option>
+      </select>
+      <span id="tech-count" class="muted"></span>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="tech-table">
+        <thead><tr>
+          <th>№</th><th>Тема</th><th>Запрос</th><th>Угол</th><th>Tier</th><th>Волна</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-services" class="tab-panel hidden">
+    <div class="filters">
+      <input id="service-search" class="input" placeholder="Поиск сервиса">
+      <select id="service-cat" class="select">
+        <option value="">Все категории</option>
+        <option value="A">A · государство</option>
+        <option value="B">B · компания</option>
+        <option value="C">C · техника</option>
+        <option value="D">D · гео</option>
+      </select>
+      <select id="service-conf" class="select">
+        <option value="">Любая уверенность</option>
+        <option value="П">П · первоисточник</option>
+        <option value="С">С · СМИ</option>
+        <option value="ПН">ПН · наблюдения</option>
+        <option value="?">? · проверить</option>
+      </select>
+      <span id="service-count" class="muted"></span>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="service-table">
+        <thead><tr>
+          <th>№</th><th>Сервис</th><th>Кат.</th><th>Предварительный статус</th>
+          <th>Увер.</th><th>Основание / что проверить</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-articles" class="tab-panel hidden">
+    <div class="filters">
+      <input id="article-search" class="input" placeholder="Поиск по id, названию, теме">
+      <select id="article-filter" class="select">
+        <option value="">Все статьи</option>
+        <option value="published">Опубликованы</option>
+        <option value="built">Собраны</option>
+        <option value="bespoke">Редакционные</option>
+      </select>
+      <span id="article-count" class="muted"></span>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="article-table">
+        <thead><tr>
+          <th>ID</th><th>Название</th><th>Тема</th><th>Обновлено</th>
+          <th>Сборка</th><th>Прод</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-events" class="tab-panel hidden">
+    <div class="table-wrap">
+      <table class="table" id="event-table">
+        <thead><tr><th>Когда</th><th>ID</th><th>Событие</th><th>Детали</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Данные: PLAN_VPN_2027.md + state.sqlite + articles_2026 + site/dist</span>
+  <span id="foot-updated" class="muted"></span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

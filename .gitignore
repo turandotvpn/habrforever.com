@@ -1,0 +1,48 @@
+# --- ОС и редакторы ---
+.DS_Store
+*.swp
+*~
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- Node / сборка сайта ---
+node_modules/
+site/node_modules/
+site/dist/
+site/.astro/
+site/build.log
+npm-debug.log*
+*.tsbuildinfo
+
+# --- Генерируемый контент (воспроизводится через site/build_content.py) ---
+site/src/content/articles/
+site/public/articles/
+public/articles/
+
+# --- Логи и рабочие выгрузки ---
+*.log
+cc_search*.log
+extract_*.log
+articles/
+habr_links.csv
+habr_links.txt
+habr_vpn_FINAL_registry.csv
+
+# --- Датасеты (крупные, локальные) ---
+z-i-master/
+
+# --- Секреты и адреса инфраструктуры (не коммитим) ---
+.env
+*.env
+!.env.example
+site/.deploy.env
+
+# --- Runtime редакционного конвейера ---
+.editorial/state.sqlite
+.editorial/state.sqlite-shm
+.editorial/state.sqlite-wal

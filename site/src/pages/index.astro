@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+import registry from '../data/registry.json';
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) => Number(a.data.id) - Number(b.data.id)
+);
+
+const topics = [...new Set(articles.map((a) => a.data.topic))].sort();
+const total = articles.length;
+const hidden = articles.filter((a) => a.data.status === 'hidden').length;
+const live = total - hidden;
+const images = registry.reduce((s, e) => s + e.images, 0);
+
+const topicLabels: Record<string, string> = {
+  shadowsocks: 'Shadowsocks',
+  wireguard: 'WireGuard',
+  openvpn: 'OpenVPN',
+  vless: 'VLESS / Xray',
+  free_vpn_review: 'Бесплатные VPN',
+  basics: 'Основы',
+  dpi: 'DPI-обход',
+  router: 'Роутеры / сети',
+  laws: 'Законы / РКН',
+  misc: 'Разное',
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://habrforever.com/#website',
+      name: 'habrforever',
+      url: 'https://habrforever.com',
+      description: 'Архив скрытых и заблокированных VPN-статей Хабра с актуализацией под 2026 год.',
+      inLanguage: 'ru',
+      publisher: { '@id': 'https://habrforever.com/#org' },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: 'https://habrforever.com/?q={search_term_string}',
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://habrforever.com/#org',
+      name: 'habrforever',
+      url: 'https://habrforever.com',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://habrforever.com/favicon.svg',
+        width: 64,
+        height: 64,
+      },
+      description: 'Некоммерческий архив скрытых VPN-статей Хабра.',
+    },
+  ],
+};
+---
+
+<BaseLayout title="habrforever" jsonLd={jsonLd}>
+  <Header current="/" />
+
+  <main id="main">
+    <!-- Заголовок миссии -->
+    <section class="border-b border-line">
+      <div class="tape border-b border-line/60" aria-hidden="true"></div>
+      <div class="max-w-5xl mx-auto px-4 py-12 sm:py-16">
+        <p class="font-mono text-xs uppercase tracking-[0.25em] text-amber mb-3">
+          независимый архив · с 2026
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+          Статьи, которые <span class="text-amber">убрали</span>.<br class="hidden sm:block" />
+          Сохранённые и переписанные под 2026.
+        </h1>
+        <p class="mt-4 max-w-2xl text-fog leading-relaxed">
+          С 2017 года VPN-статьи на Хабре скрывают: 403, 451, «удалена по
+          юридическим причинам». Мы выгрузили их из Wayback Machine вместе с
+          картинками, вернули к жизни и честно дописали, что из этих рецептов
+          работает в ноябре 2026-го, а что умерло вместе с Heroku, Replit и
+          «бесплатными» VPN.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-6 sm:gap-10 font-mono">
+          <div>
+            <div class="text-3xl sm:text-4xl font-bold text-bone">{total}</div>
+            <div class="text-[11px] uppercase tracking-widest text-fog mt-1">статей в архиве</div>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-bold text-blood">{hidden}</div>
+            <div class="text-[11px] uppercase tracking-widest text-fog mt-1">скрыто на Хабре</div>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-bold text-mint">{live}</div>
+            <div class="text-[11px] uppercase tracking-widest text-fog mt-1">ещё доступны</div>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-bold text-amber">{images}</div>
+            <div class="text-[11px] uppercase tracking-widest text-fog mt-1">изображений</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Фильтры -->
+    <section class="border-b border-line bg-panel/40" aria-label="Фильтры каталога">
+      <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <label class="sr-only" for="q">Поиск по названию, автору, теме</label>
+          <div class="relative flex-1">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-fog text-sm" aria-hidden="true">/</span>
+            <input
+              id="q"
+              type="search"
+              placeholder="Найти статью: WireGuard, Replit, РКН…"
+              autocomplete="off"
+              class="w-full bg-ink border border-line rounded-md pl-8 pr-3 py-2.5 text-sm text-bone placeholder:text-fog/70 focus:border-amber outline-none"
+            />
+          </div>
+          <div class="flex gap-2" role="group" aria-label="Фильтр по статусу">
+            <button type="button" data-status="all" class="status-btn is-active">все <span class="text-fogdim">{total}</span></button>
+            <button type="button" data-status="hidden" class="status-btn">скрытые <span class="text-fogdim">{hidden}</span></button>
+            <button type="button" data-status="live" class="status-btn">живые <span class="text-fogdim">{live}</span></button>
+            <button type="button" data-status="bespoke" class="status-btn">ремейки</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 items-center" role="group" aria-label="Фильтр по теме">
+          <button type="button" data-topic="all" class="topic-btn is-active">все темы</button>
+          {topics.map((t) => (
+            <button type="button" data-topic={t} class="topic-btn">
+              {topicLabels[t] ?? t}
+              <span class="text-fogdim ml-1">{articles.filter((a) => a.data.topic === t).length}</span>
+            </button>
+          ))}
+        </div>
+
+        <p id="count" class="font-mono text-[11px] text-fog" aria-live="polite">
+          показано {total} из {total}
+        </p>
+      </div>
+    </section>
+
+    <!-- Каталог -->
+    <section class="max-w-5xl mx-auto px-4 py-8">
+      <h2 class="sr-only">Каталог статей архива</h2>
+      <ul id="grid" class="grid gap-3 sm:grid-cols-2">
+        {articles.map((entry) => <ArticleCard entry={entry} />)}
+      </ul>
+      <p id="empty" class="hidden py-16 text-center text-fog font-mono text-sm">
+        Ничего не найдено. Сбросьте фильтры.
+      </p>
+    </section>
+
+    <section class="max-w-5xl mx-auto px-4 pb-4">
+      <div class="border border-line rounded-lg bg-panel p-5 sm:p-6">
+        <h2 class="font-semibold text-lg">Зачем это всё</h2>
+        <p class="mt-2 text-sm text-fog leading-relaxed">
+          Только за 2025 год РКН заблокировал 258 VPN-сервисов, а в 2026-м
+          статьи с инструкциями начали удалять уже с самих сайтов. Архив —
+          не «обход», а память: каждая страница содержит актуализацию 2026 и
+          <strong class="text-bone">дословный оригинал</strong> без купюр,
+          со снимком Wayback, картинками и указанием статуса на Хабре.
+        </p>
+        <a href="/about" class="inline-block mt-4 font-mono text-xs text-amber hover:text-ember underline underline-offset-4 transition-colors">
+          подробнее о проекте и правовом статусе →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <style>
+    .status-btn, .topic-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 0.35rem 0.6rem;
+      border-radius: 0.375rem;
+      border: 1px solid var(--color-line);
+      background: transparent;
+      color: var(--color-fog);
+      cursor: pointer;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+    .status-btn:hover, .topic-btn:hover { color: var(--color-bone); border-color: var(--color-fog); }
+    .status-btn.is-active, .topic-btn.is-active {
+      background: color-mix(in srgb, var(--color-amber) 14%, transparent);
+      border-color: var(--color-amber);
+      color: var(--color-amber);
+    }
+  </style>
+
+  <script>
+    const input = document.getElementById('q') as HTMLInputElement | null;
+    const items = Array.from(document.querySelectorAll<HTMLElement>('#grid > li'));
+    const count = document.getElementById('count');
+    const empty = document.getElementById('empty');
+    let topic = 'all';
+    let status = 'all';
+    let q = '';
+
+    function apply() {
+      let shown = 0;
+      for (const el of items) {
+        const okTopic = topic === 'all' || el.dataset.topic === topic;
+        const okStatus = status === 'all'
+          || (status === 'bespoke' ? el.dataset.bespoke === '1' : el.dataset.status === status);
+        const okQuery = !q || (el.dataset.search ?? '').includes(q);
+        const visible = okTopic && okStatus && okQuery;
+        el.hidden = !visible;
+        if (visible) shown++;
+      }
+      if (count) count.textContent = `показано ${shown} из ${items.length}`;
+      empty?.classList.toggle('hidden', shown !== 0);
+    }
+
+    input?.addEventListener('input', () => { q = input.value.trim().toLowerCase(); apply(); });
+
+    // глубокие ссылки: /?q=wireguard
+    const initial = new URLSearchParams(location.search).get('q');
+    if (initial && input) { input.value = initial; q = initial.toLowerCase(); apply(); }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-topic]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        topic = btn.dataset.topic ?? 'all';
+        document.querySelectorAll('[data-topic]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        apply();
+      });
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-status]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        status = btn.dataset.status ?? 'all';
+        document.querySelectorAll('[data-status]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        apply();
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import registry from '../data/registry.json';
+const total = registry.length;
+const hidden = registry.filter((e) => e.status === 'hidden').length;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line mt-16">
+  <div class="max-w-5xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div class="font-mono text-xs text-fog leading-relaxed">
+      <p>
+        <span class="text-amber">habrforever</span> — некоммерческий архив.
+        Права на тексты оригиналов принадлежат их авторам (Habr).
+      </p>
+      <p>{total} статей · {hidden} скрыто на хабре · актуализация: ноябрь 2026</p>
+    </div>
+    <a href="/about" class="text-xs font-mono text-fog hover:text-amber transition-colors underline underline-offset-4">
+      правовой статус и контакты
+    </a>
+  </div>
+</footer>

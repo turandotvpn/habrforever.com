@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-labelledby="t d">
+  <title id="t">Эра оригинала: распределение 127 статей по годам первой публикации</title>
+  <desc id="d">2009: 1, ≈2011: 1, 2015: 5, 2016: 2, 2017: 1, 2019: 8, 2020: 9, 2021: 2, 2022: 1, 2024: 1, 2025: 6, 2026: 90</desc>
+  <defs>
+    <linearGradient id="oldBar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#26262f"/>
+      <stop offset="1" stop-color="#3a3a4a"/>
+    </linearGradient>
+    <linearGradient id="newBar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e08b36"/>
+      <stop offset="1" stop-color="#f5a623"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="320" fill="#0a0a0f" rx="14"/>
+  <rect x="0.5" y="0.5" width="959" height="319" fill="none" stroke="#26262f" rx="14"/>
+
+  <text x="32" y="46" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#f5a623">ЭРА ОРИГИНАЛА</text>
+  <text x="32" y="68" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#8a8aa3">год первой публикации на Habr · ≈ — оценка по id статьи</text>
+
+  <!-- базовая линия -->
+  <line x1="56" y1="252" x2="928" y2="252" stroke="#26262f"/>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <!-- 2009: 1 -->
+    <rect x="66"  y="250" width="34" height="3"  rx="1.5" fill="url(#oldBar)"/>
+    <text x="83"  y="242" text-anchor="middle" font-size="10.5" fill="#a6a6bb">1</text>
+    <text x="83"  y="272" text-anchor="middle" font-size="10.5" fill="#8a8aa3">2009</text>
+
+    <!-- ≈2011: 1 -->
+    <rect x="138" y="250" width="34" height="3"  rx="1.5" fill="url(#oldBar)"/>
+    <text x="155" y="242" text-anchor="middle" font-size="10.5" fill="#a6a6bb">1</text>
+    <text x="155" y="272" text-anchor="middle" font-size="10.5" fill="#8a8aa3">≈2011</text>
+
+    <!-- 2015: 5 -->
+    <rect x="210" y="243" width="34" height="10" rx="1.5" fill="url(#oldBar)"/>
+    <text x="227" y="235" text-anchor="middle" font-size="10.5" fill="#a6a6bb">5</text>
+    <text x="227" y="272" text-anchor="middle" font-size="10.5" fill="#8a8aa3">2015</text>
+
+    <!-- 2016: 2 -->
+    <rect x="282" y="248" width="34" height="5"  rx="1.5" fill="url(#oldBar)"/>
+    <text x="299" y="240" text-anchor="middle" font-size="10.5" fill="#a6a6bb">2</text>
+    <text x="299" y="272" text-anchor="middle" font-size="10.5" fill="#8a8aa3">2016</text>
+
+    <!-- 2017: 1 -->
+    <rect x="354" y="250" width="34" height="3"  rx="1.5" fill="url(#oldBar)"/>
+    <text x="371" y="242" text-anchor="middle" font-size="10.5" fill="#a6a6bb">1</text>
+    <text x="371" y="272" text-anchor="middle" font-size="10.5" fill="#8a8aa3">2017</text>
+
+    <!-- 2019: 8 -->
+    <rect x="426" y="239" width="34" height="16" rx="1.5" fill="url(#oldBar)"/>
+    <text x="443" y="231" text-anchor="middle" font-size="10.5" fill="#a6a6bb">8</text>
+    <text x="443" y="272" text-anchor="middle" font-size="10.5" fill="#8a8aa3">2019</text>
+
+    <!-- 2020: 9 -->
+    <rect x="498" y="237" width="34" height="18" rx="1.5" fill="url(#oldBar)"/>
+    <text x="515" y="229" text-anchor="middle" font-size="10.5" fill="#a6a6bb">9</text>
+    <text x="515" y="272" text-anchor="middle" font-size="10.5" fill="#8a8aa3">2020</text>
+
+    <!-- 2021: 2 -->
+    <rect x="570" y="248" width="34" height="5"  rx="1.5" fill="url(#oldBar)"/>
+    <text x="587" y="240" text-anchor="middle" font-size="10.5" fill="#a6a6bb">2</text>
+    <text x="587" y="272" text-anchor="middle" font-size="10.5" fill="#8a8aa3">2021</text>
+
+    <!-- 2022: 1 -->
+    <rect x="642" y="250" width="34" height="3"  rx="1.5" fill="url(#oldBar)"/>
+    <text x="659" y="242" text-anchor="middle" font-size="10.5" fill="#a6a6bb">1</text>
+    <text x="659" y="272" text-anchor="middle" font-size="10.5" fill="#8a8aa3">2022</text>
+
+    <!-- 2024: 1 -->
+    <rect x="714" y="250" width="34" height="3"  rx="1.5" fill="url(#oldBar)"/>
+    <text x="731" y="242" text-anchor="middle" font-size="10.5" fill="#a6a6bb">1</text>
+    <text x="731" y="272" text-anchor="middle" font-size="10.5" fill="#8a8aa3">2024</text>
+
+    <!-- 2025: 6 -->
+    <rect x="786" y="241" width="34" height="12" rx="1.5" fill="url(#oldBar)"/>
+    <text x="803" y="233" text-anchor="middle" font-size="10.5" fill="#a6a6bb">6</text>
+    <text x="803" y="272" text-anchor="middle" font-size="10.5" fill="#8a8aa3">2025</text>
+
+    <!-- 2026: 90 -->
+    <rect x="858" y="100" width="34" height="155" rx="1.5" fill="url(#newBar)"/>
+    <text x="875" y="90"  text-anchor="middle" font-size="13" font-weight="700" fill="#f5a623">90</text>
+    <text x="875" y="272" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e8e8f0">2026</text>
+  </g>
+
+  <line x1="32" y1="292" x2="928" y2="292" stroke="#26262f"/>
+  <text x="928" y="304" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8a8aa3">71% корпуса — актуализации 2026 (75 точных + 15 оценённых)</text>
+</svg>

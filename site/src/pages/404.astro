@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+---
+
+<BaseLayout title="404 — страница не найдена">
+  <Header />
+  <main id="main" class="max-w-3xl mx-auto px-4 py-24 text-center">
+    <p class="font-mono text-amber text-sm">archive miss</p>
+    <h1 class="mt-3 text-6xl font-bold">404</h1>
+    <p class="mt-4 text-fog">
+      Такой страницы в архиве нет — или она ещё не восстановлена.
+    </p>
+    <a href="/" class="mt-8 inline-block px-6 py-3 rounded-lg border border-amber/50 text-amber font-mono text-sm hover:bg-amber/10 transition-colors">
+      ← в каталог статей
+    </a>
+  </main>
+</BaseLayout>

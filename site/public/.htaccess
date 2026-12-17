@@ -1,0 +1,17 @@
+# habrforever.com — SEO-заголовки (Apache, mod_headers + mod_rewrite)
+# Канонический хост: www → без www (301), чтобы не плодить дубли в индексе.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.habrforever\.com$ [NC]
+  RewriteRule ^(.*)$ https://habrforever.com/$1 [R=301,L,QSA]
+</IfModule>
+
+# /_astro/* — имена с хешем: иммутабельно на год
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <If "%{REQUEST_URI} =~ m#^/og/#">
+    Header set Cache-Control "public, max-age=604800"
+  </If>
+</IfModule>

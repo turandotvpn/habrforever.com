@@ -1,0 +1,22 @@
+{
+  "name": "habrforever",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/gen-og.mjs && astro build",
+    "preview": "astro preview",
+    "content": "python3 ../build_content.py",
+    "deploy": "npm run build && bash scripts/deploy.sh"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.1.0",
+    "@fontsource-variable/manrope": "^5.1.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@tailwindcss/typography": "^0.5.15",
+    "astro": "^5.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

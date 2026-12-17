@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  const topics = [...new Set(articles.map((a) => a.data.topic))];
+  return topics.map((topic) => ({
+    params: { topic },
+    props: {
+      entries: articles.filter((a) => a.data.topic === topic),
+    },
+  }));
+}
+
+const { topic } = Astro.params;
+const { entries } = Astro.props as { entries: import('astro:content').CollectionEntry<'articles'>[] };
+const sorted = entries.sort((a, b) => Number(a.data.id) - Number(b.data.id));
+const hidden = sorted.filter((e) => e.data.status === 'hidden').length;
+
+const labels: Record<string, string> = {
+  shadowsocks: 'Shadowsocks',
+  wireguard: 'WireGuard',
+  openvpn: 'OpenVPN',
+  vless: 'VLESS / Xray',
+  free_vpn_review: 'Бесплатные VPN',
+  basics: 'Основы',
+  dpi: 'DPI-обход',
+  router: 'Роутеры / сети',
+  laws: 'Законы / РКН',
+  misc: 'Разное',
+};
+---
+
+<BaseLayout title={`Тема: ${labels[topic!] ?? topic}`} description={`Все статьи архива по теме «${labels[topic!] ?? topic}»: ${entries.length} публикаций, ${hidden} скрыто на Хабре.`}>
+  <Header />
+
+  <main id="main" class="max-w-5xl mx-auto px-4 py-10">
+    <p class="font-mono text-xs text-fog"><a href="/" class="hover:text-amber transition-colors">каталог</a> / тема</p>
+    <h1 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight">#{topic} · {labels[topic!] ?? topic}</h1>
+    <p class="mt-2 font-mono text-xs text-fog">
+      {sorted.length} статей · <span class="text-blood">{hidden} скрыто</span> ·
+      <span class="text-mint">{sorted.length - hidden} живы</span>
+    </p>
+
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+      {sorted.map((entry) => <ArticleCard entry={entry} />)}
+    </ul>
+  </main>
+
+  <Footer />
+</BaseLayout>
